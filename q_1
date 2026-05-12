@@ -1,0 +1,39 @@
+// Questão 1
+
+// dados da questão
+g = 9,8066 [m/s^2]
+Q_dot = - 8,5 [kW]
+
+// dados de entrada
+m_dot_e = 1,5 [kg/s]
+P_e = 2000 [kPa]
+T_e = 350 [C]
+V_e = 50 [m/s]
+Z_e = 6 [m]
+
+// dados de saída
+m_dot_s = 1,5 [kg/s]
+P_s = 100 [kPa]
+x_s = 1 [-]
+V_s = 100 [m/s]
+Z_s = 3 [m]
+
+// calculando as entalpias
+h_e = Enthalpy(Steam_IAPWS;T=T_e;P=P_e)
+h_s = Enthalpy(Steam_IAPWS;P=P_s;x=x_s)
+
+// calculando as energias cinéticas e pontenciais específicas
+e_c_e = V_e^2/2000 "dividindo por 1000 para uniformizar as unidades em 10^3 ou kJ/kg"
+e_c_s = V_s^2/2000
+e_p_e = g*Z_e/1000
+e_p_s = g*Z_s/1000
+
+// calculando a potência da turbina
+W_dot_t = Q_dot + m_dot_e*(h_e + e_c_e + e_p_e) - m_dot_s*(h_s + e_c_s + e_p_s)
+
+// calculando a potência da turbina desprezando a Ec e Ep
+W_dot_t_2 = Q_dot + m_dot_e*(h_e) - m_dot_s*(h_s)
+
+// podemos então desprezar? Justificativa estatística <1%
+divergência = (W_dot_t_2 - W_dot_t) / W_dot_t * 100
+
