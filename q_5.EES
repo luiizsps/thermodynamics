@@ -1,0 +1,29 @@
+// ATIVIDADE AVALIATIVA PARCIAL 5
+
+// Dados
+P_1 = 80 [kPa]
+T_1 = 260 [K]
+P_2 = 3300 [kPa]
+T_2 = 780 [K]
+P_3 = 3200 [kPa]
+T_3 = 1500 [K]
+P_4 = 400 [kPa]
+T_4 = 900 [K]
+P_5 = 80 [kPa]
+T_5 = 640 [K]
+v_4 = 0 [m/s]
+
+// entalpias
+h_1 = Enthalpy(Air;T=T_1-273,15)
+h_2 = Enthalpy(Air;T=T_2-273,15)
+h_3 = Enthalpy(Air;T=T_3-273,15)
+h_4 = Enthalpy(Air;T=T_4-273,15)
+h_5 = Enthalpy(Air;T=T_5-273,15)
+
+
+// trabalhos especificos
+w_c = h_2 - h_1
+w_t = h_3 - h_4
+
+// velocidade de saída do bocal
+v_5 = sqrt(2*(h_4 - h_5)*1000 + v_4^2)
